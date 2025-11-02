@@ -38,6 +38,21 @@ test('E-Commerce End to End Project',async ({browser})=>{
    console.log("This is my title"+checkTitle);
    expect(checkTitle).toContain("ADIDAS ORIGINAL");
 
+   await page.getByRole("button",{name:"Checkout"}).click();
+   page.waitForLoadState("domcontentloaded");
+   const checkOutTitleProductList=page.locator("text= ADIDAS ORIGINAL ");
+   expect(await checkOutTitleProductList.textContent()).toContain("ADIDAS ORIGINAL");
+   
+
+  await page.locator("[class*= ng-pristine]").nth(2).pressSequentially("mdmdmd1234@gmail.com",{delay:150}); 
+  await page.getByPlaceholder("Select Country").pressSequentially("indi");
+  await page.getByText("India").last().click();
+  await page.locator("[class*=action__submit]").click();
+
+
+  await page.waitForLoadState("domcontentloaded");
+  const confirmationPage=await page.locator("[class='hero-primary']").textContent();
+  expect(confirmationPage).toContain("Thankyou");
 
  page.pause();
 
